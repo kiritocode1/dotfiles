@@ -1,11 +1,11 @@
 ---
 name: router-design
-description: Index of the 129 design, motion, WebGL, and visual-craft skills installed only in Codex. Read when doing visual or animation work in Claude, since these skills are invisible here and would otherwise be improvised from scratch.
+description: Index of the 128 design, motion, WebGL, and visual-craft skills installed only in Codex. Read when doing visual or animation work in Claude, since these skills are invisible here and would otherwise be improvised from scratch.
 ---
 
 # Design router
 
-129 craft skills live in `~/.codex/skills` and are not installed in Claude. Design work
+128 craft skills live in `~/.codex/skills` and are not installed in Claude. Design work
 happens here, so this index makes them reachable. Read the skill directly at
 `~/.codex/skills/<name>/SKILL.md`; do not reimplement what one of these already specifies.
 
@@ -153,7 +153,6 @@ happens here, so this index makes them reachable. Read the skill directly at
 - **staggered-word-reveal** — Create subtle editorial word-by-word text reveal animations where each word fades and rises into place once it
 - **tailwindcss** — Use when designing/implementing UI with Tailwind CSS (layout, typography, responsive, theming, component patte
 - **thinking-orbs** — Add accessible animated AI loading and agent-status indicators with the React thinking-orbs library. Use when 
-- **ui-skills-root** — Use before UI-related work to select the smallest useful UI Skills context through the ui-skills CLI.
 - **unicorn-studio** — Use when embedding and customizing Unicorn Studio interactive animations on the web (embed, responsive sizing,
 - **vantajs** — Use when adding animated WebGL background effects with Vanta.js (setup, parameters, resizing, performance, int
 - **write-like-meng-on-x** — Write, rewrite, review, or continuously refine X/Twitter posts in Meng To's current voice using his deduplicat

@@ -1,0 +1,5 @@
+# Edits we own on top of ibelick/skills.
+# bin/patch reapplies these after every skill install.
+#
+# None yet. On 2026-12-03 every installed copy matched upstream commit d6b14c3.
+# Add a [[patch]] here before editing any of these thirteen skills in place.

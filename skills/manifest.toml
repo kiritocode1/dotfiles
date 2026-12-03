@@ -146,6 +146,36 @@ skills = [
   "takeover",
 ]
 
+# Julien Thibeaut's skills, also browsable on ui-skills.com. Commit d6b14c3, synced
+# 2026-12-03. Copied by hand from skills/ into ~/.agents/skills; claude, codex, grok
+# and pi symlink to them. The lock records ibelick/skills with each folder's tree hash.
+# Seven of these first came from ibelick/ui-skills (Claude only, 2026-09-30); those
+# real copies matched d6b14c3 byte for byte. Still real directories, not yet
+# symlinks: the seven in ~/.claude/skills and ~/.codex/skills/ui-skills-root (an
+# older upstream copy). session-reels runs local Node scripts (127.0.0.1 server,
+# Chrome and ffmpeg for export); it reads agent transcripts and uploads nothing.
+# No edits we own; see vendored/ibelick.
+[ibelick_skills]
+repo = "ibelick/skills"
+url  = "https://github.com/ibelick/skills.git"
+path = "skills"
+count = 13
+skills = [
+  "baseline-ui",
+  "component-canvas",
+  "create-canvas",
+  "create-design-md",
+  "device-frames",
+  "filming-software",
+  "fixing-accessibility",
+  "fixing-metadata",
+  "fixing-motion-performance",
+  "improve-ui",
+  "photographing-software",
+  "session-reels",
+  "ui-skills-root",
+]
+
 [software_mansion_argent]
 repo = "software-mansion/argent"
 url  = "https://github.com/software-mansion/argent.git"
@@ -297,7 +327,7 @@ skills = [
 # Installed directly into ~/.codex/skills, not via the skills CLI.
 [codex_design_pack]
 repo = "(local, codex-only)"
-count = 129
+count = 128
 skills = [
   "add-shader-cursor-trail",
   "agency-grid-layout-minimal",
@@ -418,7 +448,6 @@ skills = [
   "thinking-orbs",
   "threejs",
   "tune-enemy-ai",
-  "ui-skills-root",
   "unicorn-studio",
   "unsplash-asset-images",
   "vantajs",

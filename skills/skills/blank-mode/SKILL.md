@@ -61,7 +61,7 @@ of it, and rebuild with `bin/build && bin/install` rather than editing installed
 ## Reaching the rest
 
 56 skills here are slash-only and cannot fire on their own. `router-process` indexes the engineering
-ones, `router-design` indexes the 129 design and motion skills that live in Codex. Read the relevant
+ones, `router-design` indexes the 128 design and motion skills that live in Codex. Read the relevant
 router rather than guessing that a skill exists.
 
 ## Style
