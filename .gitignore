@@ -12,3 +12,7 @@ pi/npm/node_modules/
 pi/models-store.json
 .plannotator/
 node_modules
+
+# Retired skills: 84 MB, mostly reference images. The off-machine copy is in
+# iCloud Drive at dotfiles-retired-skills, with a README on how to restore.
+skills/retired/
