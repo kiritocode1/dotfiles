@@ -397,3 +397,13 @@ count = 1
 skills = [
   "vercel-doctor",
 ]
+
+# Installed 2026-12-30 for the owned tla-verify skill. Snyk via skills.sh rated it medium, one issue:
+# statechart.ts runs `npx tla` unpinned. tla-verify pins the tla version it runs.
+[aidenybai_tla_ts]
+repo = "aidenybai/tla-ts"
+url  = "https://github.com/aidenybai/tla-ts.git"
+count = 1
+skills = [
+  "tla",
+]

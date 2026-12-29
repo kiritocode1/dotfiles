@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""plannotator-prune: keep only the newest N entries in each project's .plannotator folder.
+
+Plannotator writes one folder (or loose .md file) per review into <project>/.plannotator
+and never deletes them. This keeps the newest N per project and moves the rest to the
+macOS Trash with /usr/bin/trash, so anything moved can still be restored from the Trash.
+Entries that git tracks are never moved, so pruning never leaves deletions in a repo.
+
+"Newest" is the latest modification time of the entry or anything inside it, so a review
+that is still being written counts as new even if its folder was created long ago.
+The global ~/.plannotator (Plannotator's own install and settings) is never touched.
+
+Stays Python 3.9 compatible: under launchd, python3 is /usr/bin/python3.
+"""
+import argparse
+import os
+import plistlib
+import subprocess
+import sys
+import time
+
+HOME = os.path.expanduser("~")
+GLOBAL_DIR = os.path.join(HOME, ".plannotator")
+DEFAULT_ROOTS = ["Desktop", "Documents", "Developer", "Projects", "code", "dotfiles", ".t3"]
+SKIP_DIRS = {"node_modules", ".git", ".next", ".turbo", ".cache", "dist", "build",
+             "target", ".venv", "venv", "Library", ".Trash", ".wrangler", ".vercel"}
+IGNORED_ENTRIES = {".DS_Store"}
+MAX_DEPTH = 7
+LABEL = "space.blank.plannotator-prune"
+PLIST = os.path.join(HOME, "Library/LaunchAgents", LABEL + ".plist")
+LOG = os.path.join(HOME, "Library/Logs/plannotator-prune.log")
+
+
+def find_plannotator_dirs(roots):
+    """Yield every <project>/.plannotator folder under the roots, skipping build output."""
+    for root in roots:
+        base_depth = root.rstrip(os.sep).count(os.sep)
+        for dirpath, dirnames, _ in os.walk(root):
+            if dirpath.count(os.sep) - base_depth >= MAX_DEPTH:
+                dirnames[:] = []
+                continue
+            if ".plannotator" in dirnames:
+                found = os.path.join(dirpath, ".plannotator")
+                if os.path.realpath(found) != os.path.realpath(GLOBAL_DIR):
+                    yield found
+            dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and d != ".plannotator"
+                           and not os.path.islink(os.path.join(dirpath, d))]
+
+
+def newest_mtime_and_size(path):
+    """Latest mtime of path or anything inside it, and its total size in bytes."""
+    st = os.lstat(path)
+    newest, size = st.st_mtime, st.st_size
+    if os.path.isdir(path) and not os.path.islink(path):
+        for dirpath, dirnames, filenames in os.walk(path):
+            for name in dirnames + filenames:
+                try:
+                    s = os.lstat(os.path.join(dirpath, name))
+                except OSError:
+                    continue
+                newest = max(newest, s.st_mtime)
+                if name in filenames:
+                    size += s.st_size
+    return newest, size
+
+
+def git_tracked_entries(folder):
+    """Top-level entry names in folder that hold at least one file git tracks.
+
+    Some repos committed their reviews. Moving those would leave deletions in the repo
+    for the next `git add -A` to commit, so they are left alone.
+    """
+    result = subprocess.run(["git", "-C", folder, "ls-files", "-z", "--", "."],
+                            capture_output=True, text=True)
+    if result.returncode != 0:
+        return set()
+    return {p.split("/", 1)[0] for p in result.stdout.split("\0") if p}
+
+
+def plan(folder, keep):
+    """Return (kept, to_move, tracked): entries as (path, mtime, size), newest first.
+
+    Git-tracked entries are never moved and do not count toward the N kept.
+    """
+    entries = []
+    tracked = git_tracked_entries(folder)
+    for name in os.listdir(folder):
+        if name in IGNORED_ENTRIES or name in tracked:
+            continue
+        path = os.path.join(folder, name)
+        mtime, size = newest_mtime_and_size(path)
+        entries.append((path, mtime, size))
+    entries.sort(key=lambda e: e[1], reverse=True)
+    return entries[:keep], entries[keep:], tracked
+
+
+def human(n):
+    for unit in ("B", "KB", "MB", "GB"):
+        if n < 1024 or unit == "GB":
+            return "%.0f %s" % (n, unit) if unit in ("B", "KB") else "%.1f %s" % (n, unit)
+        n /= 1024.0
+
+
+def prune(args):
+    roots = args.root or [os.path.join(HOME, r) for r in DEFAULT_ROOTS]
+    roots = [r for r in roots if os.path.isdir(r)]
+    # macOS privacy controls can deny a launchd job access to ~/Desktop or ~/Documents.
+    # os.walk would skip them silently, so check each root and fail loudly instead.
+    blocked = {}
+    for r in roots:
+        try:
+            os.listdir(r)
+        except OSError as e:
+            blocked[r] = e.strerror
+    if blocked:
+        print("error: cannot read %s. Give /usr/bin/python3 Full Disk Access, or run by hand."
+              % ", ".join("%s (%s)" % kv for kv in blocked.items()), file=sys.stderr)
+        roots = [r for r in roots if r not in blocked]
+    if args.apply and not os.path.exists("/usr/bin/trash"):
+        sys.exit("error: /usr/bin/trash not found; refusing to delete without a Trash to move to")
+
+    total_moved = total_bytes = projects = 0
+    failures = 0
+    print("%s  %s, keeping newest %d per project" % (
+        time.strftime("%Y-%m-%d %H:%M"), "APPLY" if args.apply else "dry run", args.keep))
+    for folder in sorted(set(find_plannotator_dirs(roots))):
+        kept, to_move, tracked = plan(folder, args.keep)
+        if not to_move:
+            continue
+        freed = sum(e[2] for e in to_move)
+        projects += 1
+        project = os.path.dirname(folder).replace(HOME, "~", 1)
+        skipped = ", %d committed to git left alone" % len(tracked) if tracked else ""
+        print("\n%s  keep %d, move %d (%s)%s" % (project, len(kept), len(to_move),
+                                                human(freed), skipped))
+        if args.verbose:
+            for path, mtime, size in to_move:
+                print("  %s  %s  %s" % (time.strftime("%Y-%m-%d", time.localtime(mtime)),
+                                        human(size).rjust(8), os.path.basename(path)))
+        if args.apply:
+            result = subprocess.run(["/usr/bin/trash"] + [e[0] for e in to_move],
+                                    capture_output=True, text=True)
+            gone = [e for e in to_move if not os.path.lexists(e[0])]
+            if len(gone) != len(to_move):
+                failures += 1
+                print("  error: moved %d of %d. %s" % (len(gone), len(to_move),
+                                                       (result.stderr or "").strip()))
+            total_moved += len(gone)
+            total_bytes += sum(e[2] for e in gone)
+        else:
+            total_moved += len(to_move)
+            total_bytes += freed
+
+    verb = "Moved to Trash" if args.apply else "Would move"
+    print("\n%s: %d entries from %d projects, %s." % (verb, total_moved, projects, human(total_bytes)))
+    if not args.apply and total_moved:
+        print("Run with --apply to move them to the Trash.")
+    return 1 if failures or blocked else 0
+
+
+def schedule(args):
+    """Install a weekly launchd job (Sunday 11:00) that runs --apply. A missed run fires on wake."""
+    plist = {
+        "Label": LABEL,
+        "ProgramArguments": ["/usr/bin/python3", os.path.realpath(__file__),
+                             "--apply", "--keep", str(args.keep)],
+        "StartCalendarInterval": {"Weekday": 0, "Hour": 11, "Minute": 0},
+        "StandardOutPath": LOG,
+        "StandardErrorPath": LOG,
+        "EnvironmentVariables": {"HOME": HOME, "PATH": "/opt/homebrew/bin:/usr/bin:/bin"},
+    }
+    with open(PLIST, "wb") as f:
+        plistlib.dump(plist, f)
+    domain = "gui/%d" % os.getuid()
+    subprocess.run(["launchctl", "bootout", domain + "/" + LABEL], capture_output=True)
+    subprocess.run(["launchctl", "bootstrap", domain, PLIST], check=True)
+    print("Scheduled weekly (Sunday 11:00, keep %d). Job: %s\nLog: %s" % (args.keep, PLIST, LOG))
+    return 0
+
+
+def unschedule(_args):
+    domain = "gui/%d" % os.getuid()
+    subprocess.run(["launchctl", "bootout", domain + "/" + LABEL], capture_output=True)
+    if os.path.exists(PLIST):
+        os.remove(PLIST)
+    print("Removed the weekly job.")
+    return 0
+
+
+def main():
+    p = argparse.ArgumentParser(
+        description="Keep only the newest N entries in each project's .plannotator folder. "
+                    "Dry run by default; --apply moves the rest to the macOS Trash.",
+        epilog="Subcommands: 'schedule' installs a weekly --apply job, 'unschedule' removes it.")
+    p.add_argument("command", nargs="?", choices=["run", "schedule", "unschedule"], default="run")
+    p.add_argument("--apply", action="store_true", help="move old entries to the Trash")
+    p.add_argument("--keep", type=int, default=5, help="entries to keep per project (default 5)")
+    p.add_argument("--root", action="append", help="folder to search (repeatable); default: "
+                   + ", ".join("~/" + r for r in DEFAULT_ROOTS))
+    p.add_argument("-v", "--verbose", action="store_true", help="list each entry that moves")
+    args = p.parse_args()
+    if args.keep < 1:
+        p.error("--keep must be at least 1")
+    return {"run": prune, "schedule": schedule, "unschedule": unschedule}[args.command](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
