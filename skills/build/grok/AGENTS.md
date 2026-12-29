@@ -69,7 +69,7 @@ Announce exactly one line per server, and repeat it in the final message of the 
 
 # Browser demo videos with webreel
 
-Use webreel for repeatable browser demo videos, tutorials, walkthroughs, changelog clips and Plannotator evidence for browser behavior changes. Keep ordinary web QA in Agent Browser. Keep native, React Native, device, Electron and CDP recording in Argent.
+Use webreel for repeatable browser demo videos, tutorials, walkthroughs, changelog clips and Plannotator evidence for browser behavior changes. Do ordinary web QA in the browser that fits the check. Keep native, React Native, device, Electron and CDP recording in Argent.
 
 For local apps, record the named portless URL. Create or reuse `webreel.config.json` with `$schema: "https://webreel.dev/schema/v1.json"`, an explicit viewport, named videos and output paths. Use selectors and visible text from the running page.
 

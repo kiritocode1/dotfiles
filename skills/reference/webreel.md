@@ -3,7 +3,7 @@
 <description>
 Use [webreel](https://webreel.dev/) when the requested artifact is a repeatable browser demo video, product walkthrough, tutorial, changelog clip, or Plannotator evidence for a browser behavior change. It runs JSON-scripted steps in headless Chrome and writes MP4, GIF, or WebM with cursor motion, keystroke overlays, and sound effects.
 
-Keep ordinary web QA in Agent Browser. Keep native, React Native, simulator, emulator, Electron, and CDP screen recording in Argent. A successful webreel recording proves that its scripted browser path ran. It does not replace interactive QA.
+Do ordinary web QA in the browser that `ui-verification` says fits the check. Keep native, React Native, simulator, emulator, Electron, and CDP screen recording in Argent. A successful webreel recording proves that its scripted browser path ran. It does not replace interactive QA.
 </description>
 
 <availability>

@@ -30,7 +30,7 @@ Present one developed recommendation. Show up to three strong alternatives only 
 | Backend behavior, data flow or architecture | Focused before/after diagram and source-linked walkthrough of the named scenario. Load `subsystem-modeling` when boundaries or dependencies need inspection. |
 | Mixed work | Visible scenario linked to its actual code path. |
 
-The representative proof supplies the preview package, not an additional gate beside another mock. A layout-only change does not need a video. Preserve explicitly requested image, SVG or video formats. For browser behavior, use the webreel procedure; native/device/CDP recordings use Argent. Ordinary web interaction checks use Agent Browser. The shared `ui-verification` rule owns surface selection.
+The representative proof supplies the preview package, not an additional gate beside another mock. A layout-only change does not need a video. Preserve explicitly requested image, SVG or video formats. For browser behavior, use the webreel procedure; native/device/CDP recordings use Argent. Ordinary web interaction checks use the browser that fits the check. The shared `ui-verification` rule owns surface selection.
 
 Keep previews, fixtures, screenshots, storyboard/poster and recording config under `.plannotator/<change>/` or an isolated checkout. Never wire them into production routes or alter live data before approval. Record named portless URLs and explicit viewport sizes. Label material Current, Proposed preview or Verified implementation. State simulated behavior, temporary assets and unbuilt integrations.
 
@@ -54,7 +54,7 @@ Load the installed `plannotator-annotate` skill, then run:
 plannotator annotate <plan-path> --gate --json
 ```
 
-Use `--require-approval` when exit status must encode approval. Plain annotate has no Approve button. Wait for the returned JSON. A closed window or successful process exit is not approval. Never submit a human decision through Agent Browser or Argent.
+Use `--require-approval` when exit status must encode approval. Plain annotate has no Approve button. Wait for the returned JSON. A closed window or successful process exit is not approval. Never submit a human decision through any browser or device tool.
 
 If annotated, revise the same plan and affected proof, then reopen. Approved-with-notes means implement with those notes; do not demand another approval for non-blocking guidance. Consolidate palette, composition and motion choices into this approval. Reopen before applying a material departure or acting on an unresolved blocking choice.
 

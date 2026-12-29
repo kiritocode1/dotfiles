@@ -1,8 +1,9 @@
-# UI verification: Argent, Agent Browser or Agent Desktop
+# UI verification: Argent, a web browser or Agent Desktop
 
-Three different tools. Pick by surface, not by habit. Argent drives devices, native and RN apps, and
-Chromium runtimes already on CDP. Agent Browser is the web-page CLI. Agent Desktop is the CLI for
-native desktop apps.
+Pick by surface and by fit, not by habit. Argent drives devices, native and RN apps, and Chromium
+runtimes already on CDP. Several web browsers are installed, and no one of them is the default. The
+table under "Choosing a web browser" says what each is best at. Agent Desktop is the CLI for native
+desktop apps.
 
 ## Decision, first match wins
 
@@ -11,15 +12,16 @@ native desktop apps.
    or Android app, Electron app, Apple TV or Android TV or Vega (Fire TV), or a Chromium browser
    already exposing CDP (`chromium-cdp-*` in `list-devices`). Also Argent when the request says
    simulator, emulator, device, tap, swipe, Metro, permissions, or "on the phone".
-2. **Agent Browser** (CLI `agent-browser`). The thing under test is a public URL, a local web app with
-   no device in play, live-page evidence after fetch and search both failed, or a disposable Chrome
-   session (auth vault, HAR, `eval`, cloud browsers).
+2. **A web browser, chosen for the job.** The thing under test is a public URL, a local web app with
+   no device in play, or live-page evidence after fetch and search both failed. Pick the browser from
+   the table below whose strengths match the task. When you report, name the browser and the reason
+   in one clause.
 3. **Agent Desktop** (CLI `agent-desktop`). The thing under test is a native desktop app with no
    CDP endpoint and no device: Finder, System Settings, a menu bar app, a native dialog or sheet.
    Run `agent-desktop skills get desktop` and `agent-desktop skills get platform` before the first
    command. It is headless by default. Add `--headed` only when I allow physical input.
-4. Both could work, for example a local Next or Vite app on desktop. Use Agent Browser for a fast
-   web-only check against the named `https://<name>.localhost` URL. Switch to Argent the moment a
+4. Both could work, for example a local Next or Vite app on desktop. Use the browser that fits the
+   check against the named `https://<name>.localhost` URL. Switch to Argent the moment a
    simulator, emulator, RN runtime, real device, or Electron and CDP Chrome enters the picture.
 
 Do not use `agent-browser -p ios` or Appium Safari as a substitute for Argent. That path drives Safari
@@ -33,24 +35,32 @@ surface.
 
 Read `/Users/blank/dotfiles/skills/reference/argent.md` and the matching interaction skill before device work. That procedure owns availability, discovery before every tap, running-device preference and cleanup. This rule owns surface selection, including when a source's research instructions name a different browser.
 
-## Agent Browser workflow, web pages
+## Choosing a web browser
 
-1. `agent-browser open <url>`
-2. `agent-browser wait --load networkidle`, or wait on a specific element or URL.
-3. `agent-browser snapshot -i`
-4. Interact through snapshot refs (`@e1`, `@e2`) or semantic locators (`find text`, `find label`,
-   `find role button --name`).
-5. Re-snapshot after any navigation, modal, submit, or dynamic DOM change. Refs go stale.
-6. Screenshot when layout, responsive behavior, or rendering correctness matters.
-7. `agent-browser close`, or `close --all`, when the task finishes.
+| Browser | Best for | Not for |
+| --- | --- | --- |
+| `agent-browser` CLI | Fast headless checks, scripted interaction through snapshot refs, disposable sessions, auth vault, HAR, `eval`, cloud browsers | Tasks that need my real logins or open tabs |
+| Ardia (MCP `mcp__ardia__*`) | Tasks that need my logged-in sessions, cookies, or a tab I already have open | Throwaway checks. It is my real browser, so do not change account settings, send messages or buy anything unless I asked |
+| T3 Code preview (`preview_*`) | Browser work I asked for and want to watch beside the chat, including recordings | Silent checks of your own edits |
+| chrome-devtools MCP | Performance traces, Lighthouse, heap snapshots, network, console and CSS detail | Plain click-through checks |
+| Playwright | A repeatable test that belongs in the project's test suite | One-off checks, where a throwaway script is slower than the tools above |
 
-Use fixed waits only as a last resort.
+If the first choice cannot do a step, switch to the one that can and say why.
+
+## Working in a web page
+
+1. Wait on a specific element, URL or network idle. Use fixed waits only as a last resort.
+2. Read the page structure (snapshot or accessibility tree) before you interact. Do not guess
+   selectors or coordinates.
+3. Read it again after any navigation, modal, submit, or dynamic DOM change. Old references go stale.
+4. Screenshot when layout, responsive behavior, or rendering correctness matters.
+5. Close the sessions and tabs you opened when the task finishes.
 
 ## After starting a local dev server
 
 Confirm the app loads on the surface that matches the product.
 
-Web-only desktop goes to Agent Browser against the named portless URL. Mobile, RN, simulator,
+Web-only desktop goes to the browser that fits the check, against the named portless URL. Mobile, RN, simulator,
 emulator, Electron, or CDP Chrome goes to Argent.
 
 Report the exact URL or the device plus app, the flow, and any failures.
