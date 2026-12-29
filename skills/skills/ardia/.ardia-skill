@@ -1,0 +1,19 @@
+{
+  "vendor": "ardia",
+  "version": "0.11.0",
+  "hash": "a37b5082ceef8b4fd4be8b7167c8d7ef3be26328d35d641165cb79b42ec0b1f1",
+  "companions": [
+    "cua-driver"
+  ],
+  "files": [
+    "SKILL.md",
+    "references/automation.md",
+    "references/commands.md",
+    "references/config.md",
+    "references/daily-reports.md",
+    "references/flows.md",
+    "references/script.md",
+    "references/troubleshooting.md",
+    "references/userscripts.md"
+  ]
+}

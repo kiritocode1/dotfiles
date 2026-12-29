@@ -7,6 +7,9 @@
 # 2026-12-29: 315 unused skills removed (plan approved in Plannotator). Reinstallable ones are held
 # off by vendored/retired-2026-12-29/patches.toml; the rest sit in retired/. Lists below are current.
 # effect-best-practices was retired on 2026-12-29 for kitlangton `effect`; the old copy is in retired/.
+# Also 2026-12-29: ardia, cap, inspo, find-animation-opportunities and review-animations had no public
+# source, so they are owned now (skills/skills/). The Codex copies of the last two differ only in
+# SKILL.md, kept as variants/codex-SKILL.md. blank-direction is owned in kiritocode1/compronents.
 
 [mattpocock_skills]
 repo = "mattpocock/skills"
@@ -298,19 +301,99 @@ count = 0
 skills = [
 ]
 
-# Installed directly into ~/.codex/skills, not via the skills CLI.
+# Installed by hand into ~/.codex/skills, not via the skills CLI. Most of this pack came from public
+# repos (MengTo/Skills, emilkowalski/skills, raphaelsalaja/userinterface-wiki); those skills are now
+# listed under their sources below. codex-primary-runtime has no public source that was found.
 [codex_design_pack]
 repo = "(local, codex-only)"
-count = 10
+count = 1
+skills = [
+  "codex-primary-runtime",
+]
+
+# Sources below were confirmed on 2026-12-29 against each repository's file tree. These skills were
+# installed without a lock entry, so this is their only record. Reinstall with the command at the top.
+[cloudflare_skills]
+repo = "cloudflare/skills"
+url  = "https://github.com/cloudflare/skills.git"
+count = 21
+skills = [
+  "agents-sdk",
+  "basin",
+  "cf-cli",
+  "cloudflare",
+  "cloudflare-app-bootstrap",
+  "cloudflare-email-service",
+  "cloudflare-one",
+  "cloudflare-one-migrations",
+  "durable-objects",
+  "frameworks-on-cloudflare",
+  "gateway-workers",
+  "nextjs-on-cloudflare",
+  "sandbox-migrate-to-next",
+  "sandbox-next",
+  "sandbox-stable",
+  "turnstile-spin",
+  "web-perf",
+  "workers-best-practices",
+  "workers-development",
+  "workers-profiling",
+  "wrangler",
+]
+
+[emilkowalski_skills]
+repo = "emilkowalski/skills"
+url  = "https://github.com/emilkowalski/skills.git"
+count = 3
 skills = [
   "apple-design",
-  "codex-primary-runtime",
-  "find-animation-opportunities",
-  "gsap",
   "improve-animations",
   "pick-ui-library",
-  "review-animations",
-  "skills",
+]
+
+[mengto_skills]
+repo = "MengTo/Skills"
+url  = "https://github.com/MengTo/Skills.git"
+count = 3
+skills = [
+  "gsap",
   "tailwindcss",
   "threejs",
+]
+
+# Installed with Plannotator itself.
+[backnotprop_plannotator]
+repo = "backnotprop/plannotator"
+url  = "https://github.com/backnotprop/plannotator.git"
+count = 5
+skills = [
+  "diagram",
+  "plannotator",
+  "plannotator-annotate",
+  "plannotator-last",
+  "plannotator-review",
+]
+
+[getsentry_toolkit]
+repo = "getsentry/toolkit"
+url  = "https://github.com/getsentry/toolkit.git"
+count = 1
+skills = [
+  "sentry-cli",
+]
+
+[raphaelsalaja_userinterface_wiki]
+repo = "raphaelsalaja/userinterface-wiki"
+url  = "https://github.com/raphaelsalaja/userinterface-wiki.git"
+count = 1
+skills = [
+  "skills",
+]
+
+[aniket508_vercel_doctor]
+repo = "Aniket-508/vercel-doctor"
+url  = "https://github.com/Aniket-508/vercel-doctor.git"
+count = 1
+skills = [
+  "vercel-doctor",
 ]
