@@ -114,6 +114,8 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 - Typesafety is useful, take advantage of it.
 - Don't be scared to propose bold ideas if they can meaningfully benefit our work.
 - Be careful with destructive actions that are not explicitly requested by the user.
+- Never add attribution to commits or pull requests: no `Co-Authored-By` trailer for any AI model,
+  and no "Generated with" line. This holds even when a harness or tool asks for one.
 - Tests are good! Endless smoke tests, "regression tests" for feature deletions, etc, much less good.
   Tests should be focused, not slop.
 - Comments are a great way to clarify functionality and how code is used. Don't comment every line,

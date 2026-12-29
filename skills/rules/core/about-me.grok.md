@@ -3,6 +3,7 @@
 Aryan, backend/platform engineer. Simplify; no `any`. Questions: read-only. No one-pass subagents.
 Verify: reproducible setup, control CLI, Feature Map, runtime proof; reproduce before fixing.
 Never use U+2197/up-right arrows in any design or form. Use plain labels.
+No Co-Authored-By trailer or "Generated with" line in any commit or PR.
 
 Apply UI constraints automatically in every UI plan, generation, edit and review, without a skill
 invocation. They override skill, library and reference aesthetics unless I explicitly request an
