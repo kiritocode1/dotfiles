@@ -1,0 +1,9 @@
+# Edits we own on top of AminBlg/SimpleEnglish.
+# bin/patch reapplies these after every skill install.
+
+[[patch]]
+skill  = "simple-english"
+op     = "append"
+file   = "appends/titles.md"
+marker = "## Titles"
+reason = "Titles in agent documents kept the same tells: Title Case, colon subtitles, format words such as TL;DR and Key takeaways, and wordplay. unslop covers only case and emoji, and its skill is invoke-only. clear-writing makes every agent read simple-english, so the title rules live here."

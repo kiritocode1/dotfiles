@@ -18,7 +18,7 @@ opencode = 0
 
 [claude]
 agent = "claude"
-core = ["mannered-prose", "about-me", "unslop", "aryan-voice", "direction-first", "fidelity-first", "read-before-edit"]
+core = ["clear-writing", "mannered-prose", "about-me", "unslop", "aryan-voice", "direction-first", "fidelity-first", "read-before-edit", "core-skills"]
 shared = [
   "ui-verification",
   "argent",
@@ -31,7 +31,7 @@ shared = [
 
 [codex]
 agent = "codex"
-core = ["mannered-prose", "about-me", "unslop", "aryan-voice", "direction-first", "fidelity-first", "read-before-edit"]
+core = ["clear-writing", "mannered-prose", "about-me", "unslop", "aryan-voice", "direction-first", "fidelity-first", "read-before-edit", "core-skills"]
 shared = [
   "ui-verification",
   "argent",
@@ -48,7 +48,7 @@ shared = [
 # claude's 3.4).
 [grok]
 agent = "grok"
-core = ["about-me", "unslop", "aryan-voice", "direction-first"]
+core = ["clear-writing", "about-me", "unslop", "aryan-voice", "direction-first", "core-skills"]
 shared = ["portless", "webreel"]
 
 # pi (@earendil-works/pi-coding-agent) reads ~/.pi/agent/AGENTS.md as its global
@@ -60,7 +60,7 @@ shared = ["portless", "webreel"]
 # no profile rather than one describing a different agent.
 [pi]
 agent = "pi"
-core = ["mannered-prose", "about-me", "unslop", "aryan-voice", "direction-first", "fidelity-first", "read-before-edit"]
+core = ["clear-writing", "mannered-prose", "about-me", "unslop", "aryan-voice", "direction-first", "fidelity-first", "read-before-edit", "core-skills"]
 shared = [
   "ui-verification",
   "argent",
@@ -78,7 +78,7 @@ shared = [
 # audit yet, so no profile rather than one describing a different agent.
 [opencode]
 agent = "opencode"
-core = ["mannered-prose", "about-me", "unslop", "aryan-voice", "direction-first", "fidelity-first", "read-before-edit"]
+core = ["clear-writing", "mannered-prose", "about-me", "unslop", "aryan-voice", "direction-first", "fidelity-first", "read-before-edit", "core-skills"]
 shared = [
   "ui-verification",
   "argent",

@@ -1,0 +1,30 @@
+# Edits we own on top of Kit Langton's skills (https://skills.kitlangton.com).
+# bin/patch reapplies these after every skill install.
+
+[[patch]]
+skill  = "kit-simplify"
+op     = "frontmatter-set"
+key    = "name"
+value  = "kit-simplify"
+reason = "Upstream ships this as `simplify`, colliding with the simplify skill built into Claude Code. Copied by hand into ~/.agents/skills/kit-simplify, as pstack-tdd is."
+
+[[patch]]
+skill  = "catch-up"
+op     = "frontmatter-set"
+key    = "disable-model-invocation"
+value  = "true"
+reason = "Aryan wants it as a slash command only. Its format (bold headline, tables, Mermaid) is for an explicit catch-up, not every reply, where simple-english governs."
+
+[[patch]]
+skill  = "kit-swarm"
+op     = "frontmatter-set"
+key    = "name"
+value  = "kit-swarm"
+reason = "Upstream ships this as `swarm`, colliding with pstack `swarm` (cloud subagents). Copied by hand into ~/.agents/skills/kit-swarm."
+
+[[patch]]
+skill  = "kit-simplify"
+op     = "append"
+file   = "appends/kit-simplify-swarm.md"
+marker = "## Swarm in this setup"
+reason = "kit-simplify says `swarm`, which would load pstack swarm after the rename. Point it at kit-swarm."

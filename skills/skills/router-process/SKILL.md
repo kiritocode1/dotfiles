@@ -43,33 +43,15 @@ SKILL.md directly.
 
 ## mattpocock/skills
 
-- **ask-matt** — Ask which skill or flow fits your situation. A router over the skills in this repo.
-- **claude-handoff** — Hand the current conversation off to a fresh background agent that picks up the work immediately.
-- **edit-article** — Edit and improve articles by restructuring sections, improving clarity, and tightening prose. Use when user wants to edit, revise, or improve an artic
-- **grill-me** — A relentless interview to sharpen a plan or design.
-- **grill-with-docs** — A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
 - **handoff** — Compact the current conversation into a handoff document for another agent to pick up.
 - **implement** — Implement a piece of work based on a spec or set of tickets.
-- **improve-codebase-architecture** — Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **loop-me** — Grill me about specs for the workflows I want to build, within this workspace.
 - **setup-matt-pocock-skills** — Configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use o
-- **setup-ts-deep-modules** — Wire dependency-cruiser into a TypeScript repo so each package is a deep module — implementation hidden in subfolders, reachable only through its entr
 - **teach** — Teach the user a new skill or concept, within this workspace.
 - **to-spec** — Turn the current conversation into a spec and publish it to the project issue tracker — no interview, just synthesis of what you've already discussed.
 - **to-tickets** — Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tr
 - **triage** — Move issues and external PRs through a state machine of triage roles — categorise, verify, grill if needed, and write agent-ready briefs.
-- **ubiquitous-language** — Extract a DDD-style ubiquitous language glossary from the current conversation, flagging ambiguities and proposing canonical terms. Saves to UBIQUITOU
-- **wayfinder** — Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on your issue tracker, and resolve them one at 
 - **wizard** — Generate an interactive bash wizard that walks a human through a manual procedure — third-party setup, a one-off migration, an A→B state transition — 
-- **writing-beats** — Writing, exploit — assemble raw material into a journey of beats, grounding each term before a beat leans on it.
-- **writing-fragments** — Writing, explore — mine raw fragments, no structure yet.
-- **writing-great-skills** — Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable.
-- **writing-shape** — Writing, exploit — shape raw material into an article, paragraph by paragraph.
 
 ## dmmulroy/.dotfiles
 
 - **bro** — Restate the last message in plain human language, with no jargon.
-- **cloudflare-composition-root** — Composition roots for Hono and Cloudflare. Use when adding a binding-backed service or refactoring raw runtime dependencies out of inner code.
-- **coding-standards** — Correct-by-construction TypeScript and Effect standards. Use for TypeScript engineering, Effect code, or when another skill needs the user's coding st
-- **herdr** — Control Herdr, a terminal multiplexer for coding agents. Use only when the user explicitly mentions Herdr or asks to use Herdr to inspect or control p
-- **recipe-diagrams** — Recipe diagrams: convert any recipe into a high-resolution Cooking for Engineers-style PNG process-flow table with aligned ingredient streams, prepara

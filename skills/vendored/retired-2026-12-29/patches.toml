@@ -1,0 +1,959 @@
+# Skills removed on 2026-12-29 (plan approved in Plannotator): unused for 60 days and
+# named by no rule or kept skill. All are reinstallable from upstream, so bin/patch deletes
+# them again after any reinstall. Remove a block here to bring a skill back.
+
+# source: agentation
+[[patch]]
+skill  = "agentation"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "agentation-self-driving"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: anthropics-skills
+[[patch]]
+skill  = "frontend-design"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: arla6ka
+[[patch]]
+skill  = "build-design-system"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "component-docs"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "design-system-boss"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "migrate-design-system"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "token-mapping"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "ui-review"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: dmmulroy
+[[patch]]
+skill  = "cloudflare-composition-root"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "coding-standards"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "herdr"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "recipe-diagrams"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "write-discoverable-code"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: firecrawl
+[[patch]]
+skill  = "convert-documents-to-markdown"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: ibelick
+[[patch]]
+skill  = "baseline-ui"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "component-canvas"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "create-canvas"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "create-design-md"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "device-frames"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "filming-software"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "fixing-metadata"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "fixing-motion-performance"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "improve-ui"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "photographing-software"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "session-reels"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-0xdesign-design-plugin
+[[patch]]
+skill  = "design-lab"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-accesslint-claude-marketplace
+[[patch]]
+skill  = "accessibility-audit"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "accessibility-diff"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "accessibility-fix"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "accessibility-inspect"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "accessibility-scan"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-addyosmani-agent-skills
+[[patch]]
+skill  = "frontend-ui-engineering"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-bencium-bencium-marketplace
+[[patch]]
+skill  = "bencium-innovative-ux-designer"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-benjitaylor-skills
+[[patch]]
+skill  = "stageshow"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-calicastle-skills
+[[patch]]
+skill  = "chalk-logic"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "signal-geometry"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-cloudai-x-threejs-skills
+[[patch]]
+skill  = "threejs-animation"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-fundamentals"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-geometry"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-interaction"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-lighting"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-loaders"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-materials"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-postprocessing"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-shaders"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-textures"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-coreyhaines31-marketingskills
+[[patch]]
+skill  = "ai-seo"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "seo-audit"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-danilaa1-compact-landing-skill
+[[patch]]
+skill  = "compact-landing"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-design-how
+[[patch]]
+skill  = "make-font"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "make-logo"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "make-motion"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-elayadesign-ai-design-skills
+[[patch]]
+skill  = "landing-page-design"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-elithrar-dotfiles
+[[patch]]
+skill  = "neo-industrial-design"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-emilkowalski-skills
+[[patch]]
+skill  = "ask-sonner"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "break-ui"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "mobile-native"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "write-swift"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-ericzakariasson-scandinavian-design
+[[patch]]
+skill  = "scandinavian-design"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-flornkm-shadow-plugin
+[[patch]]
+skill  = "smooth-shadow-ring"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-flornkm-skills
+[[patch]]
+skill  = "prefer-container-queries"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "webgl-components"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-greensock-gsap-skills
+[[patch]]
+skill  = "gsap-core"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "gsap-frameworks"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "gsap-performance"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "gsap-plugins"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "gsap-react"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "gsap-scrolltrigger"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "gsap-timeline"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "gsap-utils"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-iannuttall-seo
+[[patch]]
+skill  = "seo"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-iart-ai-web-animation-skills
+[[patch]]
+skill  = "60fps-animation"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "accessible-animation"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "ascii-animation"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "gsap-web"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "micro-interaction"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "page-transition-animation"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "svg-animation"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-jakubantalik-transitions-dev
+[[patch]]
+skill  = "transitions-dev"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "transitions-polish"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-jakubkrehel-make-interfaces-feel-better
+[[patch]]
+skill  = "make-interfaces-feel-better"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-jakubkrehel-oklch-skill
+[[patch]]
+skill  = "oklch-skill"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-jakubkrehel-skills
+[[patch]]
+skill  = "explain-interface"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-juliobsz-skills
+[[patch]]
+skill  = "awwwards"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "jury"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-leonxlnx-taste-skill
+[[patch]]
+skill  = "brandkit"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "design-taste-frontend"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "design-taste-frontend-v1"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "full-output-enforcement"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "gpt-taste"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "high-end-visual-design"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "image-to-code"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "imagegen-frontend-mobile"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "imagegen-frontend-web"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "industrial-brutalist-ui"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "minimalist-ui"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "redesign-existing-projects"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "stitch-design-taste"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-mengto-skills
+[[patch]]
+skill  = "3d-falling-leaves"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "3d-four-seasons"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "3d-high-poly-models"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "3d-high-resolution-textures"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "3d-retina-resolution"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "3d-sky-background"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "3d-sky-rays"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "3d-ultra-realistic-water"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "3d-virtual-tour"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "add-mouse-driven-orbit"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "audit-ai-design-slop"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "build-interactive-particle-trail"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "build-rigged-game-assets"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "build-threejs-scroll-worlds"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "build-wireframe-scan-reveal"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "codex-gpt-image-2-5-flare"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "falling-leaves"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "no-ai-design-slop"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "pointer-trail-emitter"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "publish-project-to-github"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-landscape"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-towers"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "threejs-weather"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "web-technique-to-skill"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "workflow-progress-screenshots"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "workflow-score-to-target"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "workflow-ship-change"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "workflow-threads-manager"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-millionco-react-doctor
+[[patch]]
+skill  = "improve-react"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "react-doctor"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-millionco-skills
+[[patch]]
+skill  = "interactive-hit-areas"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "tailwind-token-consolidation"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-mrstev3n-balise-skills
+[[patch]]
+skill  = "balise-ux-writing"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-nicobailon-visual-explainer
+[[patch]]
+skill  = "visual-explainer"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-opentui-com
+[[patch]]
+skill  = "opentui"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-oso95-scroll-world
+[[patch]]
+skill  = "scroll-world"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-poteto-plugins
+[[patch]]
+skill  = "tdd"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-raphaelsalaja-skill
+[[patch]]
+skill  = "mastering-animate-presence"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-shadcn-ui-ui
+[[patch]]
+skill  = "migrate-radix-to-base"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-vercel-labs-agent-skills
+[[patch]]
+skill  = "vercel-optimize"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "web-design-guidelines"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-vercel-next-js
+[[patch]]
+skill  = "next-cache-components-adoption"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "next-cache-components-optimizer"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-wshobson-agents
+[[patch]]
+skill  = "interaction-design"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "wcag-audit-patterns"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: lock-zeke-swiss-design-skill
+[[patch]]
+skill  = "swiss-design"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: mattpocock
+[[patch]]
+skill  = "ask-matt"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "claude-handoff"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "codebase-design"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "design-an-interface"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "diagnosing-bugs"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "edit-article"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "git-guardrails-claude-code"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "grill-me"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "grill-with-docs"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "improve-codebase-architecture"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "loop-me"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "migrate-to-shoehorn"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "obsidian-vault"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "qa"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "request-refactor-plan"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "resolving-merge-conflicts"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "scaffold-exercises"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "setup-pre-commit"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "setup-ts-deep-modules"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "ubiquitous-language"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "wayfinder"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "writing-beats"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "writing-fragments"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "writing-great-skills"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+[[patch]]
+skill  = "writing-shape"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: vercel-labs-agent-skills
+[[patch]]
+skill  = "vercel-react-best-practices"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+
+
+# source: vercel-labs-skills
+[[patch]]
+skill  = "find-skills"
+op     = "delete"
+reason = "Unused for 60 days, named by no rule or kept skill."
+

@@ -3,51 +3,29 @@
 #   npx skills add <repo> --skill <name> -g -y   then diff what landed against `skills`, then bin/patch.
 # `--skill` does not reliably filter on multi-plugin repos; see README.md.
 #
-# claude 131 | codex 147 | grok 17 | distinct 261
+# claude 130 | codex 147 | grok 16 | distinct 260 (counts from before 2026-12-29)
+# 2026-12-29: 315 unused skills removed (plan approved in Plannotator). Reinstallable ones are held
+# off by vendored/retired-2026-12-29/patches.toml; the rest sit in retired/. Lists below are current.
+# effect-best-practices was retired on 2026-12-29 for kitlangton `effect`; the old copy is in retired/.
 
 [mattpocock_skills]
 repo = "mattpocock/skills"
 url  = "https://github.com/mattpocock/skills.git"
-count = 38
+count = 13
 skills = [
-  "ask-matt",
-  "claude-handoff",
   "code-review",
-  "codebase-design",
-  "design-an-interface",
-  "diagnosing-bugs",
   "domain-modeling",
-  "edit-article",
-  "git-guardrails-claude-code",
-  "grill-me",
-  "grill-with-docs",
   "grilling",
   "handoff",
   "implement",
-  "improve-codebase-architecture",
-  "loop-me",
-  "migrate-to-shoehorn",
-  "obsidian-vault",
   "prototype",
-  "qa",
-  "request-refactor-plan",
   "research",
-  "resolving-merge-conflicts",
-  "scaffold-exercises",
   "setup-matt-pocock-skills",
-  "setup-pre-commit",
-  "setup-ts-deep-modules",
   "teach",
   "to-spec",
   "to-tickets",
   "triage",
-  "ubiquitous-language",
-  "wayfinder",
   "wizard",
-  "writing-beats",
-  "writing-fragments",
-  "writing-great-skills",
-  "writing-shape",
 ]
 
 [poteto_plugins]
@@ -159,20 +137,9 @@ skills = [
 repo = "ibelick/skills"
 url  = "https://github.com/ibelick/skills.git"
 path = "skills"
-count = 13
+count = 2
 skills = [
-  "baseline-ui",
-  "component-canvas",
-  "create-canvas",
-  "create-design-md",
-  "device-frames",
-  "filming-software",
   "fixing-accessibility",
-  "fixing-metadata",
-  "fixing-motion-performance",
-  "improve-ui",
-  "photographing-software",
-  "session-reels",
   "ui-skills-root",
 ]
 
@@ -201,49 +168,64 @@ skills = [
 [dmmulroy__dotfiles]
 repo = "dmmulroy/.dotfiles"
 url  = "https://github.com/dmmulroy/.dotfiles.git"
-count = 8
+count = 3
 skills = [
   "bro",
-  "cloudflare-composition-root",
-  "coding-standards",
-  "herdr",
-  "recipe-diagrams",
   "workday-training",
-  "write-discoverable-code",
   "writing-for-agents",
+]
+
+# Kit Langton's skills, from https://skills.kitlangton.com/.well-known/skills.json, not from
+# the kitlangton/skills GitHub repo, which holds an older effect. Fetched 2026-12-29; every file
+# matched the sha256 in that index. Real copies in ~/.agents/skills, with claude, grok and pi
+# symlinks. `simplify` and `swarm` are installed as kit-simplify and kit-swarm (Claude Code
+# has a built-in simplify, pstack has a swarm), and catch-up is slash-only; see
+# vendored/kitlangton. kit-swarm assumes a Code Mode agent()/llm() runtime that no agent
+# here has. Not installed: autoresearch, which first-principles names; Kit does not publish it.
+[kitlangton_site]
+repo = "skills.kitlangton.com"
+url  = "https://skills.kitlangton.com/.well-known/skills.json"
+count = 7
+skills = [
+  "api-design",
+  "catch-up",
+  "decisions",
+  "effect",
+  "first-principles",
+  "kit-simplify",
+  "kit-swarm",
+]
+
+# ASD-STE100 plain English. Installed 2026-09-30 by the skills CLI into ~/.claude/skills only;
+# moved to ~/.agents/skills on 2026-12-29 so codex reads it, with claude, grok and pi symlinks.
+# clear-writing points every agent at it and at bro.
+[aminblg_simpleenglish]
+repo = "AminBlg/SimpleEnglish"
+url  = "https://github.com/AminBlg/SimpleEnglish.git"
+count = 1
+skills = [
+  "simple-english",
 ]
 
 [benjitaylor_agentation]
 repo = "benjitaylor/agentation"
 url  = "https://github.com/benjitaylor/agentation.git"
-count = 2
+count = 0
 skills = [
-  "agentation",
-  "agentation-self-driving",
 ]
 
 [anthropics_skills]
 repo = "anthropics/skills"
 url  = "https://github.com/anthropics/skills.git"
-count = 1
+count = 0
 skills = [
-  "frontend-design",
-]
-
-[makisuo_skills]
-repo = "makisuo/skills"
-url  = "https://github.com/makisuo/skills.git"
-count = 1
-skills = [
-  "effect-best-practices",
 ]
 
 [vercel_labs_skills]
 repo = "vercel-labs/skills"
 url  = "https://github.com/vercel-labs/skills.git"
-count = 1
+count = 0
 skills = [
-  "find-skills",
 ]
 
 [vercel_labs_agent_browser]
@@ -267,9 +249,8 @@ skills = [
 [vercel_labs_agent_skills]
 repo = "vercel-labs/agent-skills"
 url  = "https://github.com/vercel-labs/agent-skills.git"
-count = 1
+count = 0
 skills = [
-  "vercel-react-best-practices",
 ]
 
 [vercel_ai]
@@ -298,14 +279,8 @@ skills = [
 repo = "arla6ka/skills"
 url  = "https://github.com/arla6ka/skills.git"
 path = "skills"
-count = 6
+count = 0
 skills = [
-  "build-design-system",
-  "component-docs",
-  "design-system-boss",
-  "migrate-design-system",
-  "token-mapping",
-  "ui-review",
 ]
 
 [shadcn_improve]
@@ -319,142 +294,23 @@ skills = [
 [firecrawl_anydoc]
 repo = "firecrawl/anydoc"
 url  = "https://github.com/firecrawl/anydoc.git"
-count = 1
+count = 0
 skills = [
-  "convert-documents-to-markdown",
 ]
 
 # Installed directly into ~/.codex/skills, not via the skills CLI.
 [codex_design_pack]
 repo = "(local, codex-only)"
-count = 128
+count = 10
 skills = [
-  "add-shader-cursor-trail",
-  "agency-grid-layout-minimal",
-  "ambient-section-particles",
-  "animation-on-scroll",
-  "animation-systems",
-  "animation-vocabulary",
   "apple-design",
-  "article-prompts-to-skills",
-  "atmosphere-background",
-  "audit-reference-originality",
-  "audit-verify-explain-grade-5",
-  "aura-asset-images",
-  "author-game-levels",
-  "background-grid-webgl",
-  "beam-glow-states",
-  "beautiful-shadows",
-  "blue-cloudy-clean-modern",
-  "blue-laser-clean-glass-layout",
-  "book-serif-index",
-  "bright-green-tech-system-webgl",
-  "browser-video-recording",
-  "build-awwwards-quality-sites",
-  "build-daily-inspiration-sites",
-  "build-game-audio-feedback",
-  "build-game-camera-controls",
-  "build-game-changelog",
-  "build-game-inventory",
-  "build-game-map-editor",
-  "build-game-monster-system",
-  "build-hybrid-game-assets",
-  "build-isometric-arpg",
-  "build-mobile-threejs-games",
-  "build-threejs-enemy-systems",
-  "build-vesperfall-review-assets",
-  "cinematic-gsap-lenis-motion-system",
-  "cinematic-scroll-storytelling",
-  "clean-minimal-beige-light-mode",
-  "cobejs",
   "codex-primary-runtime",
-  "company-logos",
-  "container-lines",
-  "corner-diagonals",
-  "corner-lasers",
-  "create-game-vfx",
-  "css-alpha-masking",
-  "css-border-gradient",
-  "daily-ui-inspiration-capture",
-  "dark-blue-contrasting-clean",
-  "dark-glass-clean-layout",
-  "design-action-combat",
-  "design-first-ui-prompting",
-  "design-game-encounters",
-  "dither-background",
-  "dither-laser-dark-mode",
-  "documentary-brutalist-agency",
-  "editorial-portfolio-chapters",
-  "editorial-service-booking",
-  "editorial-tech",
-  "elevenlabs-tts",
-  "emil-design-eng",
   "find-animation-opportunities",
-  "framed-grid-layout",
-  "framed-tech-dark-border-gradient",
-  "funky-purple-container-tech",
-  "generate-reference-inspired-brand-worlds",
-  "glass-dark-mode-clock",
-  "glass-dark-ui",
-  "globe-gl",
-  "globe-particles",
-  "gooey-blob-system",
   "gsap",
-  "gsap-scrolltrigger-storytelling",
-  "hatch-pet",
-  "high-contrast-skeuomorphic-clean",
-  "html-to-interaction-prompts",
-  "image-first-grid-layout",
-  "implement-fog-of-war",
   "improve-animations",
-  "iterate-until-verified",
-  "landing-page",
-  "light-mode-paper-technical",
-  "liquid-metal-border",
-  "marquee-loop",
-  "masked-reveal",
-  "matterjs",
-  "mesh-gradient-dark-blue-clean",
-  "nested-container-clean-agency",
-  "nested-container-frames",
-  "number-details",
-  "operational-enterprise-ai",
-  "optimize-threejs-games",
-  "optimize-web-animations",
-  "orange-clean-paper-saas",
-  "performance-profiling",
   "pick-ui-library",
-  "pricing-page",
-  "product-proof-saas",
-  "progressive-blur",
-  "reveal-hover-effect",
   "review-animations",
-  "scroll-progress-timeline",
-  "scroll-scrubbed-visual-sequence",
-  "scroll-scrubbed-word-reveal",
-  "scroll-world-storytelling",
-  "shaders-cursor-ripples",
-  "ship-web-games",
-  "skeuomorphic-ui",
   "skills",
-  "solar-duotone-bold",
-  "split-layout-technical",
-  "staggered-word-reveal",
-  "stitched-full-page-capture",
   "tailwindcss",
-  "tech-green-dark-mode-modern",
-  "technical-wireframe-info-layout",
-  "test-playable-web-games",
-  "thinking-orbs",
   "threejs",
-  "tune-enemy-ai",
-  "unicorn-studio",
-  "unsplash-asset-images",
-  "vantajs",
-  "video-to-superprompt",
-  "webgl-3d-object",
-  "webgl-landing-steering",
-  "webgl-laser",
-  "write-like-meng-on-x",
-  "x-bookmark-quote-posts",
 ]

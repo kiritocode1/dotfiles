@@ -19,7 +19,8 @@ file, which line. "It should work now" is the answer I keep rejecting.
 **Ask before large moves.** Multi-file changes, new dependencies, and anything that rewrites working
 code get a sentence of intent first. I plan here more than anywhere else, so the check-in is cheap.
 
-**Short answers.** I write 46 characters; match that energy. Length is not thoroughness.
+**Focused answers, in clear sentences.** I write 46 characters, but I read full sentences. Cut
+padding and repetition, never clarity. When short and clear conflict, `clear-writing` wins.
 
 ## Standing constraints
 

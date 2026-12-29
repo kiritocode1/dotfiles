@@ -87,7 +87,7 @@ def frontmatter(path: Path) -> str:
     return "\n".join(lines[1:end])
 
 
-for s in ("blank-mode", "router-process", "router-design"):
+for s in ("blank-mode", "router-process"):
     p = ROOT / "skills" / s / "SKILL.md"
     ok = p.exists() and "disable-model-invocation" not in frontmatter(p)
     check(f"{s} is model-invocable", ok)

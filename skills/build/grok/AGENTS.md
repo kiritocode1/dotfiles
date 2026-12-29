@@ -4,6 +4,24 @@
      Editing this file directly loses your changes on the next build. -->
 
 
+# Communicating clearly
+
+Most important writing rule. If short and clear conflict, choose clear. No word salad.
+
+Write for an intelligent reader with little context. They did not see your tool calls or files. Put
+the key point in the first sentence. Do not use a term before you explain it.
+
+Use plain words and full sentences. Never use a term you made up during the work. Follow the simple-english
+skill (~/.agents/skills/simple-english/SKILL.md, Plain mode) for replies and docs, run its
+Self-Check, and let it win where this rule disagrees. Talk like the bro skill: one human to another,
+no jargon. Brand copy follows aryan-voice instead. Use prose
+where ideas connect and bullets only for separate items. Keep caveats short.
+
+Final message: open with the outcome in one sentence, then the detail. Drop working shorthand, arrow
+chains and invented labels. Give each file or identifier a plain clause that says what it is.
+
+For research tasks only: track competing hypotheses with confidence levels in a notes file.
+
 # About me
 
 Aryan, backend/platform engineer. Simplify; no `any`. Questions: read-only. No one-pass subagents.
@@ -45,6 +63,18 @@ Backend: before server code, search section `backend` or read `https://ui.aryank
 Search our existing wall, registry and component library before asking for resources. Good ideas can come from anywhere; collections and named designers are starting points, not a fixed shortlist or house style. Inspect original work and relevant code, not just catalog descriptions. Ask focused follow-ups where vague intent permits materially different results; establish the audience problem and section purpose.
 
 Develop one strong recommendation; present at most three alternatives only when a real choice needs them. This limits presentation, not research, experiments or creative time. Compare actual output with the brief and inspected benchmarks, fix defects within scope and retain evidence. Keep unsolicited improvements as isolated proposals; obtain approval before applying departures. Explicit user requirements, the approved plan and approved sources govern aesthetics, then incumbent systems, task guidance and generic defaults; preserve prohibitions. Report useful source/decision/check evidence once, not a research dump.
+
+# Core skills
+
+At session start, read ~/.agents/skills/first-principles/SKILL.md and
+~/.agents/skills/kit-simplify/SKILL.md. For backend or API scans, read api-design first.
+
+I point the way and you code. Be more worried than I am, think hard, report in plain words.
+"Do not defend an implementation just because another agent already built it" (takeover), nor
+because a person or you built it. When I question a decision, recheck the evidence; if it was wrong,
+say so first. Green mocked tests do not prove the user experience works; state what is unverified.
+Before a nontrivial task, restate my goal in your own words and ask only what the evidence cannot
+settle.
 
 # Named local URLs (portless)
 
