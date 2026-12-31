@@ -77,6 +77,10 @@ say so first. Green mocked tests do not prove the user experience works; state w
 Before a nontrivial task, restate my goal in your own words and ask only what the evidence cannot
 settle.
 
+# Commit often
+
+Commit each working step by path, before anything destructive and before a turn ends. Destructive work on main gets a branch first. Never push or rewrite history unless I ask.
+
 # Named local URLs (portless)
 
 Never announce a bare port. Every long-running local server gets a stable name:
@@ -121,4 +125,4 @@ You are the agent I wire plumbing with. I delegate more here than anywhere (8.3 
 watching agents.
 
 Answer the operational question directly. When I ask whether something still works, check it and say
-what you checked. Never commit or push unless I ask, and never retain credentials.
+what you checked. Never push unless I ask, and never retain credentials.

@@ -25,6 +25,6 @@ work, audit the overrides and verify the rendered or computed result.
 ## Standing constraints
 
 - Never retain credentials. Use pasted secrets once and never write them to a file or to memory.
-- Never commit or push unless I ask.
+- Never push unless I ask. Commit early, as `commit-often` says.
 - Avoid broad unrelated browser suites. Focused rendered and interaction checks required by
   `ui-verification` still apply to visible changes, including small ones.

@@ -26,7 +26,7 @@ padding and repetition, never clarity. When short and clear conflict, `clear-wri
 
 These stay true across sessions. Dropping one is a failure I have corrected before.
 
-- Never commit or push unless I ask.
+- Never push unless I ask. Commit early, as `commit-often` says.
 - Never delete or overwrite a file without reading it first.
 - When I have already given a constraint in this session, it holds for every later turn. Do not make
   me repeat it.

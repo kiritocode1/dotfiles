@@ -20,6 +20,9 @@ ever replaced:
     pi        ~/.pi/agent/extensions/ link to hooks/pi-blank-direction.ts, and the
               blank-direction MCP server in ~/.pi/agent/mcp.json
 
+Claude also gets hooks/commit-reminder (COMMIT_HOOKS), a Stop hook that sends the agent
+back once to commit files it edited and left uncommitted.
+
 Codex, Grok, pi and opencode get their whole AGENTS.md replaced. The repo owns those files
 now. The first run saves a .before-skills-repo backup.
 """
@@ -105,15 +108,23 @@ CLAUDE_HOOKS = {
     "PostToolUseFailure": {"matcher": "mcp__blank-direction__.*|Bash|WebFetch", "hooks": [{"type": "command", "command": f"{GATE} mark", "timeout": 5}]},
 }
 
+# Claude only: a Stop hook that sends the agent back once to commit files it edited
+# and left uncommitted. Its PostToolUse group records those files.
+COMMIT = ROOT / "hooks" / "commit-reminder"
+COMMIT_HOOKS = {
+    "PostToolUse": {"matcher": "Edit|Write|MultiEdit|NotebookEdit", "hooks": [{"type": "command", "command": f"{COMMIT} mark", "timeout": 5}]},
+    "Stop": {"hooks": [{"type": "command", "command": f"{COMMIT} stop", "timeout": 10}]},
+}
 
-def merge_gate_hooks(hooks: dict, wanted: dict) -> None:
-    """Put each wanted group last under its event, replacing earlier copies of ours."""
+
+def merge_gate_hooks(hooks: dict, wanted: dict, script: Path = GATE) -> None:
+    """Put each wanted group last under its event, replacing earlier copies of script's group."""
     for event, group in wanted.items():
         groups = hooks.setdefault(event, [])
-        ours = [g for g in groups if any(str(GATE) in h.get("command", "") for h in g.get("hooks", []))]
+        ours = [g for g in groups if any(str(script) in h.get("command", "") for h in g.get("hooks", []))]
         if ours == [group]:
             continue
-        act(f"set {event} hook {GATE.name}")
+        act(f"set {event} hook {script.name}")
         hooks[event] = [g for g in groups if g not in ours] + [group]
 
 
@@ -137,6 +148,7 @@ def install_claude_hooks() -> None:
     raw = path.read_text()
     settings = json.loads(raw)
     merge_gate_hooks(settings.setdefault("hooks", {}), CLAUDE_HOOKS)
+    merge_gate_hooks(settings["hooks"], COMMIT_HOOKS, COMMIT)
     # The gate is useless if the search it demands waits on a permission prompt.
     allow = settings.setdefault("permissions", {}).setdefault("allow", [])
     if "mcp__blank-direction" not in allow:
